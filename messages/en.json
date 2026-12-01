@@ -1146,9 +1146,7 @@
   "department_edit_student_count": "Enter a whole number of students.",
   "edit_phone": "Enter an 11-digit phone number, such as 08138411526.",
   "edit_failed": "Couldn't save the change.",
-  "edit_saved": "Saved",
   "edit_enter": "Edit page",
-  "edit_leave": "Done editing",
   "department_edit_label_quote": "Quote",
   "department_edit_label_intro": "Introduction",
   "department_edit_label_student_count": "Number of students",
@@ -1187,8 +1185,6 @@
   "department_edit_label_scholar": "Google Scholar",
   "office_edit_label_resume": "Résumé link",
   "edit_label_photo": "Photo",
-  "edit_photo_choose": "Choose a photo",
-  "edit_photo_remove": "Remove photo",
   "edit_photo_unusable": "This photo can't be used.",
   "office_edit_label_cover": "Cover",
   "department_edit_label_track_name": "Track name",
@@ -1202,9 +1198,6 @@
     }
   ],
   "department_edit_label_file": "File",
-  "edit_file_change": "Change file",
-  "edit_file_choose": "Choose a file",
-  "edit_file_failed": "Couldn't save the file.",
   "edit_file_unusable": "This file can't be used. Allowed formats: {formats}",
   "edit_file_title": "File title",
   "edit_file_too_big": [
@@ -1215,15 +1208,6 @@
       }
     }
   ],
-  "edit_file_limits": [
-    {
-      "declarations": ["input formats", "input max", "local maxText = max: number"],
-      "match": {
-        "": "{formats}, up to {maxText} MB"
-      }
-    }
-  ],
-  "edit_file_choose_new": "Choose a new file",
   "department_edit_label_row_note": "Note",
   "department_file_label": "{row}: {file}",
   "article_draft_error_kind": "Choose what kind of article this is.",

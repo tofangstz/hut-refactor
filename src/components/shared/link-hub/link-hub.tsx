@@ -24,8 +24,6 @@ export type HubItem = {
   internalOnly?: boolean;
   /** Extra search terms, not shown. */
   keywords?: string[];
-  /** What shows in the title's and the description's places while the page is edited, and what changes the link. */
-  edit?: { title: ReactNode; description: ReactNode; link?: ReactNode };
 };
 
 export type HubGroup = {
@@ -33,8 +31,6 @@ export type HubGroup = {
   title: string;
   summary: string;
   items: HubItem[];
-  /** What shows in the title's and the summary's places while the page is edited. */
-  edit?: { title: ReactNode; summary: ReactNode };
 };
 
 /** The chip that shows every group. */
@@ -129,19 +125,18 @@ export function LinkHub({
               <RuledHeading
                 id={`${id}-${candidate.id}`}
                 number={groups.findIndex((each) => each.id === candidate.id) + 1}
-                title={candidate.edit?.title ?? candidate.title}
+                title={candidate.title}
               />
-              <p className="mt-2 text-body-sm text-muted-foreground">{candidate.edit?.summary ?? candidate.summary}</p>
+              <p className="mt-2 text-body-sm text-muted-foreground">{candidate.summary}</p>
               <ItemGroup variant="strips" className="mt-6">
                 {candidate.items.map((item) => (
                   <LinkRow
                     key={item.id}
                     href={item.href}
-                    title={item.edit?.title ?? item.title}
-                    description={item.edit ? item.edit.description : item.description}
+                    title={item.title}
+                    description={item.description}
                     icon={item.icon}
                     internalOnly={item.internalOnly}
-                    linkControl={item.edit?.link}
                   />
                 ))}
               </ItemGroup>

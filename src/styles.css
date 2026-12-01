@@ -723,23 +723,6 @@
 
 /*------ Drawings ------*/
 
-/* What can be changed while a page is edited, text or popup trigger: a dashed edge that firms up under the pointer and
-   turns solid while it's in use. */
-@utility editable-edge {
-  border-radius: var(--radius-xs);
-  outline: 1px dashed var(--edit-edge);
-  outline-offset: 2px;
-
-  &:hover {
-    outline-style: solid;
-  }
-
-  &:focus,
-  &[aria-expanded="true"] {
-    outline: 2px solid var(--edit-edge);
-  }
-}
-
 /* A popup that edits something: its edge is cyan, and so are the hover wash and focus ring of whatever is inside. */
 @utility edit-popup {
   --border: var(--edit-edge);
@@ -864,14 +847,6 @@
   & .is-editor-empty:first-child::before {
     content: attr(data-placeholder);
     @apply pointer-events-none float-start h-0 text-muted-foreground;
-  }
-}
-
-/* An edit-in-place text with nothing typed yet shows its `data-placeholder`, or there would be nothing to click. */
-@utility data-placeholder-when-empty {
-  &:empty::before {
-    content: attr(data-placeholder);
-    opacity: 0.6;
   }
 }
 

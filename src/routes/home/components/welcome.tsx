@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, ExternalLinkIcon, LinkIcon } from "lucide-react";
+import { ArrowLeftIcon, ExternalLinkIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 
 import { buttonVariants } from "#/components/primitive/button/button.styles";
@@ -11,8 +11,6 @@ import {
   ItemMedia,
   ItemTitle,
 } from "#/components/primitive/item/item";
-import { Editable, EditableInPopup } from "#/components/shared/editable/editable";
-import { useEditing } from "#/components/shared/editable/edit-mode";
 import { actionOf } from "#/components/shared/link-row/link-row";
 import { SectionHead } from "#/components/shared/section-head/section-head";
 import { SiteLink } from "#/components/shared/site-link/site-link";
@@ -20,7 +18,7 @@ import { HOME_DRAWINGS } from "#/lib/university/drawings";
 import { DEPARTMENTS_HREF } from "#/lib/university/navigation";
 import { SERVICES } from "#/lib/university/services";
 import { m } from "#/paraglide/messages";
-import { at, useHomeContent } from "../content";
+import { useHomeContent } from "../content";
 import { ICONS } from "../icons";
 
 /*===== Constants =====*/
@@ -33,7 +31,6 @@ const NEW_STUDENTS = SERVICES.find((service) => service.id === "new-students");
  * ways to reach the university beside it. */
 export function Welcome() {
   const { welcome } = useHomeContent();
-  const editing = useEditing();
   return (
     <section
       aria-labelledby="home-welcome"
@@ -44,9 +41,9 @@ export function Welcome() {
         <SectionHead
           tone="band"
           id="home-welcome"
-          kicker={<Editable target={at("welcome.kicker")} value={welcome.kicker} />}
-          title={<Editable target={at("welcome.title")} value={welcome.title} />}
-          lede={(welcome.lede || editing) && <Editable target={at("welcome.lede")} value={welcome.lede} />}
+          kicker={welcome.kicker}
+          title={welcome.title}
+          lede={welcome.lede}
           className="mb-0"
         />
         <div className="mt-10 flex flex-wrap gap-3">
@@ -73,7 +70,6 @@ export function Welcome() {
       {/*===== Help =====*/}
       <ItemGroup variant="divided" className="grid auto-rows-fr">
         {welcome.help.map((help) => {
-          const helpAt = `welcome.help[id=${help.id}]` as const;
           const Icon = ICONS[help.icon];
           return (
             <li key={help.id}>
@@ -82,25 +78,15 @@ export function Welcome() {
                   <Icon />
                 </ItemMedia>
                 <ItemContent>
-                  <ItemTitle>
-                    <Editable target={at(`${helpAt}.title`)} value={help.title} />
-                  </ItemTitle>
-                  {(help.description || editing) && (
-                    <ItemDescription>
-                      <Editable target={at(`${helpAt}.description`)} value={help.description} />
-                    </ItemDescription>
-                  )}
+                  <ItemTitle>{help.title}</ItemTitle>
+                  {help.description && <ItemDescription>{help.description}</ItemDescription>}
                 </ItemContent>
                 {/* From `md` up the arrow becomes a pill saying what pressing the row does, as in the site's link
                     lists; a phone keeps the bare arrow. */}
-                {editing ? (
-                  <EditableInPopup target={at(`${helpAt}.href`)} value={help.href} icon={LinkIcon} />
-                ) : (
-                  <ItemActions variant="pill">
-                    <span data-slot="item-action-label">{actionOf(help.href)}</span>
-                    <ArrowLeftIcon data-icon="forward" />
-                  </ItemActions>
-                )}
+                <ItemActions variant="pill">
+                  <span data-slot="item-action-label">{actionOf(help.href)}</span>
+                  <ArrowLeftIcon data-icon="forward" />
+                </ItemActions>
               </Item>
             </li>
           );

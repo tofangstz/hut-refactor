@@ -9,7 +9,9 @@ import { routes } from "#/routes";
 
 /** The paths of every route inside the site's layout, as written in `src/routes.ts`. */
 function sitePaths(): string[] {
-  const siteLayout = routes.children?.find((node) => node.type === "layout" && node.file.startsWith("site_layout/"));
+  const siteLayout = routes.children?.find(
+    (node) => node.type === "layout" && node.file === "_layouts/site-layout.tsx",
+  );
   const walk = (nodes: VirtualRouteNode[] | undefined): string[] =>
     (nodes ?? []).flatMap((node) => {
       if (node.type === "index") return ["/"];

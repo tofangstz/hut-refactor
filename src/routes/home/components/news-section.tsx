@@ -1,8 +1,6 @@
 import { ArrowLeftIcon, BellIcon } from "lucide-react";
 import { useState } from "react";
 
-import { Editable } from "#/components/shared/editable/editable";
-import { useEditing } from "#/components/shared/editable/edit-mode";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "#/components/primitive/tabs/tabs";
 import { SectionHead } from "#/components/shared/section-head/section-head";
 import { SiteLink } from "#/components/shared/site-link/site-link";
@@ -10,7 +8,7 @@ import { textLinkArrowClasses } from "#/components/shared/text-link/text-link.st
 import { formatDate, formatDateParts, formatRelativeDays, isoToDate } from "#/lib/locale";
 import type { FeedItem, HomeFeed } from "#/orpc/home-feed/contract";
 import { m } from "#/paraglide/messages";
-import { at, useHomeContent } from "../content";
+import { useHomeContent } from "../content";
 import { ALL_NOTICES_HREF, archiveHref, NEWS_CATEGORIES } from "#/lib/university/feed";
 import { daysFromToday, type JDate } from "#/lib/university/semester";
 import { FeedList, FeedRow } from "#/components/shared/feed-row/feed-row";
@@ -97,11 +95,9 @@ function Notices({ today, notices }: { today: JDate; notices: HomeFeed["notices"
     <aside aria-labelledby="home-notices" className="flex flex-col overflow-hidden rounded-md border bg-muted">
       <div className="flex items-start justify-between gap-4 px-5 pt-5 sm:px-6 sm:pt-6">
         <div>
-          <p className="text-caption text-muted-foreground">
-            <Editable target={at("notices.kicker")} value={content.notices.kicker} />
-          </p>
+          <p className="text-caption text-muted-foreground">{content.notices.kicker}</p>
           <h3 id="home-notices" className="text-h3">
-            <Editable target={at("notices.title")} value={content.notices.title} />
+            {content.notices.title}
           </h3>
         </div>
         <span
@@ -172,15 +168,14 @@ export function NewsSection({
   notices: HomeFeed["notices"];
 }) {
   const content = useHomeContent();
-  const editing = useEditing();
   return (
     <section aria-labelledby="home-news">
       <SectionHead
         id="home-news"
         ruled
-        kicker={<Editable target={at("news.kicker")} value={content.news.kicker} />}
-        title={<Editable target={at("news.title")} value={content.news.title} />}
-        lede={(content.news.lede || editing) && <Editable target={at("news.lede")} value={content.news.lede} />}
+        kicker={content.news.kicker}
+        title={content.news.title}
+        lede={content.news.lede}
         more={{ label: m.home_news_more(), href: NEWS_CATEGORIES.university.moreHref }}
       />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">

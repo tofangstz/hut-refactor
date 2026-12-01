@@ -18,14 +18,19 @@ src/
   styles.css                # global styles and theme tokens
   routes/
     __root.tsx              # root route: document shell, global providers, error and 404 pages, devtools
-    <slice>/                # one flat folder per route
-      <slice-name>.tsx      # route file (`export const Route = createFileRoute(...)`)
-      components/           # components used only by this route
-      hooks/                # hooks used only by this route
-      queries.ts            # query options used only by this route
-      search-params.ts      # this route's search schema
-      atoms.ts              # Jotai atoms used only by this route
-      schema.ts             # form schemas owned by this route
+    AGENTS.md               # top-level route map and universal route rules
+    _layouts/               # pathless layouts (site-layout.tsx, notes-layout.tsx)
+    <section>/              # 1–2 level domain section (home, sections, departments, offices, pages, apps, admin, server)
+      AGENTS.md             # section purpose, layout anatomy, shared components, and wiring rules
+      _components/          # optional UI shared across siblings in this section
+      <slice>/              # one folder per route (or department + labs pair)
+        <slice-name>.tsx    # route file (`export const Route = createFileRoute(...)`)
+        components/         # components used only by this route
+        hooks/              # hooks used only by this route
+        queries.ts          # query options used only by this route
+        search-params.ts    # this route's search schema
+        atoms.ts            # Jotai atoms used only by this route
+        schema.ts           # form schemas owned by this route
   components/
     primitive/              # this app's versions of shadcn components
     shared/                 # app-made UI shared by multiple routes
@@ -43,9 +48,11 @@ Not every slice needs every file. Start with the route module alone and split it
 
 ## Route Slices
 
-- **Flat, not nested.** URL hierarchy does not imply folder nesting: use `dashboard_user/`, never `dashboard/user/`.
-  Nesting of layouts is expressed in `routes.ts` (virtual file routes: `rootRoute`, `layout`, `index`, `route`), not
-  in the file tree. Paths use `$param` for params, `{-$param}` for optional ones and `$` for a catch-all.
+- **1–2 level section hierarchy.** Group routes under domain section folders (`sections/`, `departments/`, `offices/`,
+  `pages/`, `apps/`, `admin/`, `server/`), each with its own `AGENTS.md` and optional `_components/` folder for
+  section-shared building blocks. Never nest route folders 3+ levels deep. Nesting of layouts is expressed in
+  `routes.ts` (virtual file routes: `rootRoute`, `layout`, `index`, `route`). Paths use `$param` for params,
+  `{-$param}` for optional ones and `$` for a catch-all.
 - **One route per file.** Each route file exports `Route` from `createFileRoute(<id>)`. The Start plugin rewrites the
   id string to match `routes.ts` when it generates `routeTree.gen.ts`, so a new file can start with any id.
 - **Colocate.** The route file, its options (`beforeLoad`, `loader`, `loaderDeps`, `validateSearch`, `head`,

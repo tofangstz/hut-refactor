@@ -1,8 +1,6 @@
 import { ArrowLeftIcon, CalendarIcon, ExternalLinkIcon } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 
-import { Editable } from "#/components/shared/editable/editable";
-import { useEditing } from "#/components/shared/editable/edit-mode";
 import { buttonVariants } from "#/components/primitive/button/button.styles";
 import { SiteLink } from "#/components/shared/site-link/site-link";
 import { textLinkArrowClasses } from "#/components/shared/text-link/text-link.styles";
@@ -13,7 +11,7 @@ import { SERVICES } from "#/lib/university/services";
 import { cn } from "#/lib/utils";
 import type { FeedItem } from "#/orpc/home-feed/contract";
 import { m } from "#/paraglide/messages";
-import { at, useHomeContent } from "../content";
+import { useHomeContent } from "../content";
 import { fromJalali, type EventWithStatus } from "#/lib/university/semester";
 import { HeroCarousel } from "./hero-carousel";
 
@@ -110,7 +108,6 @@ export function Hero({
   children: ReactNode;
 }) {
   const content = useHomeContent();
-  const editing = useEditing();
   return (
     // The hero slides up under the header (`--header-height`), so the photo starts at the top of the screen.
     <section
@@ -148,9 +145,9 @@ export function Hero({
         <div className="max-w-215">
           {/* The year's slogan, named at each Nowruz: an admin changes it on the page. A gold dash, like a section's
               kicker. */}
-          {(content.hero.slogan || editing) && (
+          {content.hero.slogan && (
             <p className="mb-1.5 flex items-center gap-2.5 text-kicker text-highlight text-shadow-photo before:block before:h-1 before:w-4.5 before:rounded-xs before:bg-highlight">
-              <Editable target={at("hero.slogan")} value={content.hero.slogan} />
+              {content.hero.slogan}
             </p>
           )}
           <h1 id="home-hero" className="mb-2 text-display text-balance text-on-band text-shadow-photo">
@@ -159,14 +156,8 @@ export function Hero({
           {/* On wide screens one line as wide as the name, its subtitle, rather than a short, ragged pair; on phones,
               where it can't fit, a sentence per line, so a wrap never strands a word. */}
           <p className="text-start text-lede text-balance text-on-band text-shadow-photo">
-            <span className="block md:inline">
-              <Editable target={at("hero.ledeFirst")} value={content.hero.ledeFirst} />
-            </span>{" "}
-            {(content.hero.ledeSecond || editing) && (
-              <span className="block md:inline">
-                <Editable target={at("hero.ledeSecond")} value={content.hero.ledeSecond} />
-              </span>
-            )}
+            <span className="block md:inline">{content.hero.ledeFirst}</span>{" "}
+            {content.hero.ledeSecond && <span className="block md:inline">{content.hero.ledeSecond}</span>}
           </p>
           {/* Rendered twice, once per place; `hidden` keeps the other copy out of the page and the accessibility tree. */}
           <div className="mt-6 hidden md:block">

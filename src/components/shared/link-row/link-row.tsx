@@ -55,7 +55,6 @@ export function LinkRow({
   number,
   internalOnly = false,
   action,
-  linkControl,
 }: {
   href: string;
   title: ReactNode;
@@ -66,8 +65,6 @@ export function LinkRow({
   internalOnly?: boolean;
   /** The button's label, when the destination's kind doesn't say it. */
   action?: string;
-  /** Takes the button's place when the page is edited: what changes where the row leads. */
-  linkControl?: ReactNode;
 }) {
   const host = hostOf(href);
   const Arrow = host ? ExternalLinkIcon : ArrowLeftIcon;
@@ -102,12 +99,10 @@ export function LinkRow({
             </p>
           )}
         </ItemContent>
-        {linkControl ?? (
-          <ItemActions variant="pill">
-            <span data-slot="item-action-label">{action ?? actionOf(href)}</span>
-            <Arrow aria-hidden data-icon={host ? "external" : "forward"} />
-          </ItemActions>
-        )}
+        <ItemActions variant="pill">
+          <span data-slot="item-action-label">{action ?? actionOf(href)}</span>
+          <Arrow aria-hidden data-icon={host ? "external" : "forward"} />
+        </ItemActions>
       </Item>
     </li>
   );

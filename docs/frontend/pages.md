@@ -5,14 +5,14 @@ other places read about a page; the page's own file holds everything else.
 
 ## The Rules
 
-- **One page, one route file.** Every page has its own slice and its own line in `src/routes.ts`: `/departments/ee` is
-  `departments_ee/`, never a `$slug` route, and no layout is shared between pages of a group. Primitives and `shared/`
-  components are still shared: they're the site's vocabulary, not a page's structure. **Why:** a change to one page
-  touches one file and can't break another, so any page can become something completely different, and an agent can
-  read a page top to bottom before changing it.
-- **Groups stay alike by copying, not by code.** A new page starts as a copy of its closest sibling and may drift. A
-  layout buys sameness and costs flexibility; copying keeps most of the sameness and all of the flexibility, and it's
-  what an agent does well. The cost: a change to "every department" is eight edits.
+- **One page, one route file.** Every page has its own route file and its own line in `src/routes.ts`: `/departments/ee`
+  is `src/routes/departments/ee/departments-ee.tsx`, never a `$slug` route. Standard section building blocks live in
+  `<section>/_components/` (e.g., `departments/_components/`, `offices/_components/`), and primitives / `shared/`
+  components are the site's vocabulary. **Why:** any individual page can diverge freely without breaking siblings, while
+  avoiding unnecessary boilerplate duplication across uniform pages.
+- **Section rules live in `AGENTS.md`.** Every top-level route section under `src/routes/` has an `AGENTS.md` describing
+  its purpose, layout anatomy, shared `_components/`, data contract, and wiring checklist. A new page starts from the
+  section's `AGENTS.md` and closest sibling.
 - **Shared facts live in the registry, never in a page.** Anything another place reads about a page is in its entry
   (below), and a page never keeps its own copy.
 - **Its content is the page's own** ([page-content.md](page-content.md)): one document per page, with its own schema.
@@ -59,10 +59,10 @@ sibling, and may then grow its own way. Review is where someone says it went too
 | `standalone`      | `/contact`, `/privacy`, `/alumni`, `/new-students` and more | the nearest page in spirit     |
 | `app`             | `/news`, `/calendar`, `/phonebook`, `/documents`, the forms | its own data and tools         |
 
-Every department, its labs page and every office has its own slice (`src/routes/departments_<slug>/`,
-`departments_<slug>_labs/`, `offices_<slug>/`) and its content in the page content store; a new one starts as a copy
-of the sibling closest to it. An office takes a `description` message in its entry, since its lede is page content; a
-department takes a `description` and a `labsDescription`.
+Every department and its labs page sit paired in `src/routes/departments/<slug>/`, and every office sits in
+`src/routes/offices/<slug>/`, with their content in the database-backed `page_content` store (`src/content/*.ts`). A new
+one starts from the section's `AGENTS.md` and closest sibling. An office takes a `description` message in its entry,
+since its lede is page content; a department takes a `description` and a `labsDescription`.
 
 ## Names
 

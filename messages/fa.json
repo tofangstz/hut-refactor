@@ -1130,9 +1130,7 @@
   "department_edit_student_count": "تعداد دانشجویان را با یک عدد صحیح وارد کنید.",
   "edit_phone": "شماره تلفن را ۱۱ رقمی وارد کنید، مانند ۰۸۱۳۸۴۱۱۵۲۶.",
   "edit_failed": "تغییر ذخیره نشد.",
-  "edit_saved": "ذخیره شد",
   "edit_enter": "ویرایش صفحه",
-  "edit_leave": "پایان ویرایش",
   "department_edit_label_quote": "نقل‌قول",
   "department_edit_label_intro": "معرفی",
   "department_edit_label_student_count": "تعداد دانشجویان",
@@ -1171,8 +1169,6 @@
   "department_edit_label_scholar": "گوگل اسکالر",
   "office_edit_label_resume": "پیوند رزومه",
   "edit_label_photo": "عکس",
-  "edit_photo_choose": "انتخاب عکس",
-  "edit_photo_remove": "حذف عکس",
   "edit_photo_unusable": "این عکس قابل استفاده نیست.",
   "office_edit_label_cover": "تصویر جلد",
   "department_edit_label_track_name": "نام گرایش تحصیلی",
@@ -1186,9 +1182,6 @@
     }
   ],
   "department_edit_label_file": "فایل",
-  "edit_file_change": "تغییر فایل",
-  "edit_file_choose": "انتخاب فایل",
-  "edit_file_failed": "فایل ذخیره نشد.",
   "edit_file_unusable": "این فایل پذیرفته نیست. فرمت‌های مجاز: {formats}",
   "edit_file_title": "عنوان فایل",
   "edit_file_too_big": [
@@ -1199,15 +1192,6 @@
       }
     }
   ],
-  "edit_file_limits": [
-    {
-      "declarations": ["input formats", "input max", "local maxText = max: number"],
-      "match": {
-        "": "{formats}، حداکثر {maxText} مگابایت"
-      }
-    }
-  ],
-  "edit_file_choose_new": "انتخاب فایل جدید",
   "department_edit_label_row_note": "یادداشت",
   "department_file_label": "{row}: {file}",
   "article_draft_error_kind": "نوع مطلب را انتخاب کنید.",

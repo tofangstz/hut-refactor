@@ -42,20 +42,18 @@ Until the cutover, the home page's news also mirrors hut.ac.ir, read by a crawle
 
 ## Page Tools
 
-Three ways a page changes, chosen by what the change is, not by who asks.
+Every content page stores its bilingual copy, lists, contacts, photos, and files in Postgres (`page_content`,
+`src/orpc/page/`, `src/content/*.ts`) so future agent-driven editing stays schema-validated and database-backed without
+in-place editing UI embedded in public pages.
 
-| Tool            | For                                                                       | Code | Goes live                                | State   |
-| --------------- | ------------------------------------------------------------------------- | ---- | ---------------------------------------- | ------- |
-| Normal editing  | A typo, an old number, a moved link, a photo, a file                      | No   | When saved                               | Built   |
-| Agentic editing | What the page's schema allows: a row added or taken off, a list reordered | No   | When the admin submits                   | Planned |
-| Page builder    | A new page, a new section or field, a different layout                    | Yes  | A commit to `main` when small, else a PR | Planned |
+| Tool            | For                                                                        | Code | Goes live                                | State   |
+| --------------- | -------------------------------------------------------------------------- | ---- | ---------------------------------------- | ------- |
+| Agentic editing | Content changes within a page's schema (text, numbers, links, rows, files) | No   | When the admin approves                  | Planned |
+| Page builder    | A new page, a new section or field, a different layout (two-phase studio)  | Yes  | A commit to `main` when small, else a PR | Planned |
 
-### Normal Editing
-
-The Edit button on a page (a computer, not a phone) turns every value the page shows into its control: text is typed in
-place, a photo, link or file opens a small popup. It fixes what's there and never changes the page's shape: nothing is
-added or taken off. The server checks each write against the page's schema. Guide:
-[page-content.md](./frontend/page-content.md).
+> Note: The previous inline `?edit=1` editing UI (`src/components/shared/editable/`) has been removed from public routes;
+> the underlying `page_content` database schema, `src/content/*.ts` definitions, and `src/orpc/page/` procedures remain
+> intact for upcoming agentic editing and Studio v2.
 
 ### Agentic Editing
 

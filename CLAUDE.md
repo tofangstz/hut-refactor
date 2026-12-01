@@ -7,7 +7,7 @@ This is a TanStack Start application (TanStack Router + TanStack Query, built by
 The docs have three entry points. Start backend work at `docs/backend-flow.md` and frontend work at `docs/frontend-flow.md`. Each one is a list of steps that links to the rule docs in `docs/backend/` and `docs/frontend/` at the step where they apply. Read `docs/cms.md` before building or changing a page or an admin tool: the CMS is how the university keeps the site up to date without us, and every page must stay editable with it. Work that spans both (a new feature, a new field shown on a page) follows the backend flow first, then the frontend flow. When a new project starts from the template, `docs/customize-template.md` turns its homepage design into the app's design system.
 
 - Backend: contract-first oRPC, Better-Auth email + password with an Altcha sign-up captcha, per-address rate limits on the API and auth endpoints (`docs/backend/architecture.md` → Rate limiting), Drizzle + Postgres, image uploads to S3-compatible storage (`docs/backend/media.md`), background jobs on pg-boss, queued in the same Postgres (`docs/backend/jobs.md`), and pino logging with per-request timing, plus error and slow-request reports to the error viewer, a small Go service in `tools/error-viewer/` that also watches the site and mails what's wrong (`docs/backend/logging.md`, `docs/deployment.md` → Watching the Site).
-- Frontend: flat route slices and primitives (`docs/frontend/architecture.md`, `docs/frontend/components.md`), TanStack Query as the one data cache, filled by route loaders and preloaded on hover (`docs/frontend/data-loading.md`), typed search params (`docs/frontend/search-params.md`), page meta through `pageMeta` (`docs/frontend/seo.md`), and Persian and English messages through Paraglide JS, with the language in the URL (`/notes`, `/en/notes`; `docs/frontend/i18n.md`).
+- Frontend: 1–2 level section route folders with section `AGENTS.md` guides and primitives (`src/routes/AGENTS.md`, `docs/frontend/architecture.md`, `docs/frontend/components.md`), TanStack Query as the one data cache, filled by route loaders and preloaded on hover (`docs/frontend/data-loading.md`), typed search params (`docs/frontend/search-params.md`), page meta through `pageMeta` (`docs/frontend/seo.md`), and Persian and English messages through Paraglide JS, with the language in the URL (`/notes`, `/en/notes`; `docs/frontend/i18n.md`).
 - Transition: until the cutover, the home page's news, notices, achievements and events mirror hut.ac.ir's homepage, read on a timer by a crawler (`src/orpc/home-feed/`, `docs/backend/home-feed.md`), with the articles an admin writes here mixed in (`src/orpc/article-draft/`, `docs/frontend/article-editor.md`).
 - Production: Docker Compose with Caddy in front, migrations applied before each deploy, and a `/healthz` check (`docs/deployment.md`), run on the server by `deploy/deploy.sh` (`docs/deploy-tool.md`).
 - The `note` feature (`src/orpc/note/`, `src/routes/notes/`) is the template's worked example. Copy its shape for new features; delete it once the project has its own.
@@ -32,22 +32,31 @@ The docs have three entry points. Start backend work at `docs/backend-flow.md` a
 
 ## Route Slices (TanStack Start)
 
-- **Keep Route Slices Flat:** Route folders under `src/routes/` must be flat. URL hierarchy does not imply folder nesting (e.g. use `dashboard_user/`, never `dashboard/user/`). The route tree, including layouts, is declared in `src/routes.ts` with virtual file routes (`rootRoute`, `layout`, `index`, `route`); `src/routeTree.gen.ts` is generated from it and gitignored, so never edit it. Design studies are the one exception to flat folders: throwaway gitignored slices in `src/routes/design_study/<topic>/`, which the app never imports (the `design-study` skill).
-- **Declare Every Route in `src/routes.ts`:** Only files listed there become routes. Name a slice after its URL segments joined with `_`, without `$` (`/notes/$noteId` → `notes_noteId/notes-note-id.tsx`); pathless layouts are `<name>_layout/`. Server routes (`/rpc/$`, `/healthz`) are slices with `server.handlers` and no `component`.
+- **Keep Route Folders 1–2 Levels Deep:** Organize `src/routes/` into domain section folders (`home/`, `sections/`, `departments/`, `offices/`, `pages/`, `apps/`, `admin/`, `server/`, `_layouts/`), with each route slice sitting 1 or 2 levels deep (never 3+ levels). Read `src/routes/AGENTS.md` and the target section's `AGENTS.md` before adding or changing a page. The route tree, including layouts, is declared in `src/routes.ts` with virtual file routes (`rootRoute`, `layout`, `index`, `route`); `src/routeTree.gen.ts` is generated from it and gitignored, so never edit it.
+- **Declare Every Route in `src/routes.ts`:** Only files listed there become routes. Server routes (`/api/auth/$`, `/rpc/$`, `/healthz`, `/robots.txt`, `/sitemap.xml`, `/calendar.ics`) live in `src/routes/server/` with `server.handlers` and no `component`.
 - **No React Server Components:** No `"use server"` / `"use client"` directives or Start RSC APIs; server work goes through oRPC procedures.
-- **Colocate Route Internals:** A route file (`export const Route = createFileRoute(...)`), its options (`beforeLoad`, `loader`, `loaderDeps`, `validateSearch`, `head`, `component`, `pendingComponent`, `errorComponent`, `notFoundComponent`, `server.handlers`), and route-only internals (components, hooks, queries, search schema, form schemas) must live inside that route's slice.
-- **Promote Only When Shared:** Keep code with its immediate route consumer. Only move it to a shared or broader domain location when multiple routes consume it or it clearly belongs to a broader domain abstraction.
+- **Colocate Route Internals & Section Shared Components:** A route file (`export const Route = createFileRoute(...)`), its options (`beforeLoad`, `loader`, `loaderDeps`, `validateSearch`, `head`, `component`, `pendingComponent`, `errorComponent`, `notFoundComponent`, `server.handlers`), and route-only internals live inside that route's slice. Building blocks shared across siblings in the same section live in `<section>/_components/` (e.g. `departments/_components/`, `offices/_components/`).
+- **Promote Only When Shared:** Move code to `src/components/shared/`, `src/hooks/`, or `src/lib/` when multiple sections consume it or it belongs to a broader domain abstraction.
 
 ```text
 src/routes/
-  dashboard/
-  dashboard_user/
-  dashboard_user_setting/
-    dashboard-user-setting.tsx  # route file
-    components/
-    hooks/
-    queries.ts
-    schema.ts
+  AGENTS.md                 # top-level route map & universal rules
+  _layouts/                 # shared pathless layouts (site-layout, notes-layout)
+  home/                     # /
+  sections/                 # /about, /education, /research, /campus-life
+  departments/              # /departments, /departments/<slug>, /departments/<slug>/labs
+    AGENTS.md
+    _components/            # section-shared building blocks
+    ee/
+      departments-ee.tsx
+      departments-ee-labs.tsx
+  offices/                  # /offices/<slug>
+    AGENTS.md
+    _components/            # section-shared building blocks
+  pages/                    # standalone editorial & directory pages
+  apps/                     # interactive public tools & forms
+  admin/                    # /admin/* CMS tools (outside site layout)
+  server/                   # HTTP-only server routes
 ```
 
 ## Data Loading

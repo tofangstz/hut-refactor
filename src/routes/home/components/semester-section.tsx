@@ -1,8 +1,6 @@
 import { CalendarIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 
-import { Editable } from "#/components/shared/editable/editable";
-import { useEditing } from "#/components/shared/editable/edit-mode";
 import { Badge } from "#/components/primitive/badge/badge";
 import { buttonVariants } from "#/components/primitive/button/button.styles";
 import { SectionHead } from "#/components/shared/section-head/section-head";
@@ -10,7 +8,7 @@ import { SiteLink } from "#/components/shared/site-link/site-link";
 import { formatDate, formatDateParts, formatDateRange, formatRelativeDays } from "#/lib/locale";
 import { cn } from "#/lib/utils";
 import { m } from "#/paraglide/messages";
-import { at, useHomeContent } from "../content";
+import { useHomeContent } from "../content";
 import { daysBetween, type EventWithStatus, fromJalali, type SemesterState } from "#/lib/university/semester";
 import type { CurrentSemester } from "#/orpc/calendar/contract";
 
@@ -111,7 +109,6 @@ function Milestone({ event, state, isNext }: { event: EventWithStatus; state: Se
  */
 export function SemesterSection({ semester, state }: { semester: CurrentSemester; state: SemesterState }) {
   const content = useHomeContent();
-  const editing = useEditing();
   const milestones = state.events.filter((event) => event.milestone);
   const nextId = state.nextMilestone?.id;
   const segments = milestones.map((event, index) => {
@@ -125,9 +122,9 @@ export function SemesterSection({ semester, state }: { semester: CurrentSemester
       <SectionHead
         id="home-term"
         ruled
-        kicker={<Editable target={at("term.kicker")} value={content.term.kicker} />}
-        title={<Editable target={at("term.title")} value={content.term.title} />}
-        lede={(content.term.lede || editing) && <Editable target={at("term.lede")} value={content.term.lede} />}
+        kicker={content.term.kicker}
+        title={content.term.title}
+        lede={content.term.lede}
         more={{ label: m.home_term_more(), href: "/calendar" }}
       />
 
